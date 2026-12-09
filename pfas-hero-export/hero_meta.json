@@ -1,0 +1,288 @@
+{
+  "source_script": "presentation_figures/scripts/fig_hero.py (hero map and setup map are both drawn there)",
+  "simulation_file": "output/FINAL_simulation_pfoa-20_06_2026.nc",
+  "grid": {
+    "lat": [
+      60.0,
+      90.0,
+      0.125
+    ],
+    "lon": [
+      -180.0,
+      179.875,
+      0.125
+    ],
+    "shape": [
+      241,
+      2880
+    ],
+    "note": "cell centres; arrays in hero_data.npz are [lat, lon]"
+  },
+  "pfoa_mean": {
+    "variable": "C_layer1 (0-200 m layer)",
+    "period": "2015-01 to 2020-12 monthly mean",
+    "units": "ng/L",
+    "nan_where": "land, and lat >= 87.5 (drawn as a grey cap, colour #8c8c8c)"
+  },
+  "hero_map": {
+    "figsize_in": [
+      28,
+      25
+    ],
+    "projection": "NorthPolarStereo",
+    "central_longitude": -45,
+    "extent_lonlat": [
+      -180,
+      180,
+      60,
+      90
+    ],
+    "circular_boundary": true,
+    "land_color": "#d9d9d9",
+    "coast_color": "#404040",
+    "naturalearth_scale_used": "50m",
+    "gridlines": {
+      "xlocs": [
+        -180,
+        -135,
+        -90,
+        -45,
+        0,
+        45,
+        90,
+        135
+      ],
+      "ylocs": [
+        60,
+        70,
+        80
+      ]
+    },
+    "cap_lat": 87.5,
+    "cap_color": "#8c8c8c",
+    "all_sites_dots": {
+      "color": "0.45",
+      "edgecolor": "white",
+      "size_pt2": 55
+    },
+    "residual_markers": {
+      "size_pt2": 520,
+      "edgecolor": "k",
+      "draw_order": "ascending |mean_residual|"
+    },
+    "labels": {
+      "Mackenzie": {
+        "xy": [
+          69.6,
+          -134.5
+        ],
+        "text_at": [
+          66.2,
+          -118.0
+        ]
+      },
+      "Bering Strait": {
+        "xy": [
+          66.4,
+          -169.0
+        ],
+        "text_at": [
+          62.2,
+          -180.0
+        ]
+      },
+      "Fram Strait": {
+        "xy": [
+          79.0,
+          -2.0
+        ],
+        "text_at": [
+          74.0,
+          -27.0
+        ]
+      },
+      "Siberian shelves": {
+        "text_at": [
+          75.2,
+          125.0
+        ],
+        "rotation_deg": -18
+      }
+    },
+    "label_coords_order": "[lat, lon]"
+  },
+  "colorbar_concentration": {
+    "cmap": "viridis",
+    "under_color": "#1a0033",
+    "norm": "LogNorm",
+    "vmin": 0.001,
+    "vmax": 1.0,
+    "extend": "both",
+    "ticks": [
+      0.001,
+      0.01,
+      0.1,
+      1
+    ],
+    "ticklabels": [
+      "0.001",
+      "0.01",
+      "0.1",
+      "1"
+    ],
+    "label": "simulated PFOA, 0-200 m layer (ng/L, log scale)",
+    "note": "ocean cells with value <= 0 or < vmin take the under colour"
+  },
+  "colorbar_residual": {
+    "cmap": "RdBu_r",
+    "norm": "TwoSlopeNorm",
+    "vcenter": 0.0,
+    "vmin": -0.12,
+    "vmax": 0.12,
+    "extend": "both",
+    "ticks": [
+      -0.1,
+      0,
+      0.1
+    ],
+    "units": "ng/L",
+    "sign_convention": "residual = observed - simulated; positive (red) = model too low"
+  },
+  "hatch": {
+    "field": "gp_sd",
+    "rule": "hatch where gp_sd > fraction * gp_prior_sd",
+    "fraction": 0.75,
+    "prior_sd": 0.0688965985412386,
+    "threshold": 0.05167244890592895,
+    "pattern": "//",
+    "hatch_color": "0.15",
+    "contour_linewidth": 2.0,
+    "hatched_fraction_of_ocean_60_87p5N_area_weighted": 0.740429048806041,
+    "gp": {
+      "kernel": "s2*exp(-d/ell) + c, d = chordal distance (km)",
+      "s2": 0.004614326041284,
+      "ell_km": 403.93893294293457,
+      "c": 0.0001324152492686,
+      "nugget": 0.0002844793141778,
+      "n_events": 177,
+      "n_stations": 123,
+      "hyperparameters_from": "gp/results/ladder_full_fit_and_loso.csv (model 'dist')"
+    }
+  },
+  "setup_map": {
+    "figsize_in": [
+      13,
+      7
+    ],
+    "projection": "NorthPolarStereo",
+    "central_longitude": -45,
+    "extent_lonlat": [
+      -180,
+      180,
+      56,
+      90
+    ],
+    "model_ocean_color": "#d6e9f5",
+    "boundary_60N": {
+      "lat": 60.0,
+      "full_circle": {
+        "lon": [
+          -180,
+          180
+        ],
+        "style": "dashed",
+        "color": "0.2",
+        "meaning": "zero-PFOA inflow"
+      },
+      "atlantic_inflow_sector": {
+        "lon": [
+          -80,
+          40
+        ],
+        "color": "#0072B2",
+        "linewidth": 7
+      }
+    },
+    "bering_box": {
+      "lat": [
+        66.375,
+        67.0
+      ],
+      "lon": [
+        -172.0,
+        -166.625
+      ],
+      "color": "#D55E00"
+    },
+    "river_mouths": {
+      "Yenisei": {
+        "lat": 73.75,
+        "lon": 82.0,
+        "color": "#1b9e77",
+        "load_kg_per_yr_2016_2025": 4007.6727655986497
+      },
+      "Lena": {
+        "lat": 74.0,
+        "lon": 126.5,
+        "color": "#d95f02",
+        "load_kg_per_yr_2016_2025": 3869.476306356526
+      },
+      "Ob": {
+        "lat": 72.5,
+        "lon": 73.625,
+        "color": "#7570b3",
+        "load_kg_per_yr_2016_2025": 2650.493893251525
+      },
+      "Mackenzie": {
+        "lat": 70.0,
+        "lon": -134.0,
+        "color": "#e7298a",
+        "load_kg_per_yr_2016_2025": 1847.0644679693862
+      },
+      "Pechora": {
+        "lat": 69.125,
+        "lon": 54.0,
+        "color": "#66a61e",
+        "load_kg_per_yr_2016_2025": 732.5898581401832
+      },
+      "Kolyma": {
+        "lat": 70.0,
+        "lon": 162.125,
+        "color": "#e6ab02",
+        "load_kg_per_yr_2016_2025": 711.2112109748075
+      },
+      "NorthernDvina": {
+        "lat": 70.5,
+        "lon": 38.25,
+        "color": "#a6761d",
+        "load_kg_per_yr_2016_2025": 639.575404943058
+      },
+      "Yana": {
+        "lat": 71.75,
+        "lon": 136.5,
+        "color": "#666666",
+        "load_kg_per_yr_2016_2025": 198.98730905579694
+      },
+      "Olenek": {
+        "lat": 73.5,
+        "lon": 122.5,
+        "color": "#1f78b4",
+        "load_kg_per_yr_2016_2025": 94.17798412936
+      },
+      "Indigirka": {
+        "lat": 71.75,
+        "lon": 151.75,
+        "color": "#b2df8a",
+        "load_kg_per_yr_2016_2025": 48.75079958070655
+      }
+    },
+    "river_marker_area_pt2": "30 + 0.22 * load_kg_per_yr"
+  },
+  "land_geojson": {
+    "files": [
+      "ne_50m_land.geojson (scale the figures used)",
+      "ne_110m_land.geojson"
+    ],
+    "crs": "EPSG:4326 lon/lat"
+  }
+}
